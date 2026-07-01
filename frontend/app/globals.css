@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #F7F7F7;
+  color: #062B49;
+}
+
+::selection {
+  background: #C86B4A;
+  color: #FFFFFF;
+}
+
+/* Simple Dark Mode Overrides */
+html.dark body { background-color: #0F172A; color: #F8FAFC; }
+html.dark .bg-background { background-color: #0F172A !important; }
+html.dark .bg-card, html.dark .bg-white { background-color: #1E293B !important; color: #F8FAFC !important; }
+html.dark .text-navy { color: #F8FAFC !important; }
+html.dark .border-border { border-color: #334155 !important; }
+html.dark .text-muted { color: #94A3B8 !important; }
+html.dark .bg-gray-50 { background-color: #1E293B !important; }
+html.dark .bg-gray-100 { background-color: #334155 !important; }
+html.dark .text-gray-700 { color: #E2E8F0 !important; }
+html.dark .text-gray-800 { color: #F1F5F9 !important; }
+html.dark .bg-gray-50\/50 { background-color: rgba(30, 41, 59, 0.5) !important; }
+html.dark table thead { background-color: #0F172A !important; }
