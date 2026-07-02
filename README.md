@@ -5,93 +5,253 @@
 ## منصة ذكاء اصطناعي توليدي لدعم تحليل الملاءة الائتمانية للمنشآت الصغيرة والمتوسطة
 
 **Jusoor** is a Generative AI credit analysis assistant that helps credit analysts review SME financing requests using financial statements, bank account movement, credit indicators, and an Arabic AI-generated report.
+<p align="left">
+  <img src="https://img.shields.io/badge/Status-MVP%20Prototype-062B49?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Track-Generative%20AI-C86B4A?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Language-Arabic%20RTL-958CCB?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Domain-Credit%20Analysis-1F2937?style=for-the-badge" />
+</p>
+
+<p align="left">
+  <img src="https://img.shields.io/badge/Python-Backend-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/FastAPI-API-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
+  <img src="https://img.shields.io/badge/Pandas-Data%20Processing-150458?style=for-the-badge&logo=pandas&logoColor=white" />
+  <img src="https://img.shields.io/badge/Excel-Dataset-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white" />
+</p>
+
+<p align="left">
+  <img src="https://img.shields.io/badge/Next.js-Frontend-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" />
+  <img src="https://img.shields.io/badge/React-UI-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
+  <img src="https://img.shields.io/badge/Tailwind-CSS-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white" />
+  <img src="https://img.shields.io/badge/AI-Report%20Layer-C86B4A?style=for-the-badge" />
+</p>
 
 </div>
 
 ---
 
-## Overview
+## فكرة المشروع
 
-**جسور** هو نموذج أولي لمنصة تساعد محلل الائتمان في دراسة طلبات تمويل المنشآت الصغيرة والمتوسطة.
+تستغرق دراسة طلبات تمويل المنشآت الصغيرة والمتوسطة وقتًا طويلًا بسبب كثرة البيانات التي يحتاج محلل الائتمان إلى مراجعتها يدويًا، مثل القوائم المالية، حركة الحساب البنكي، التدفقات النقدية، الالتزامات، ومبلغ التمويل المطلوب.
 
-يقوم النظام باستقبال بيانات المنشأة وملف القوائم المالية وحركة الحساب البنكي، ثم يعرض مؤشرات مالية رئيسية، درجة جاهزية ائتمانية، مستوى المخاطر، وتقرير ملاءة ائتمانية باللغة العربية.
+**جُسور** يقدّم نموذجًا أوليًا يحاكي رحلة محلل الائتمان من إنشاء طلب التمويل حتى إصدار تقرير ملاءة ائتمانية مبدئي.  
+بدل أن تكون البيانات المالية متفرقة وصعبة القراءة، يقوم جُسور بتحويلها إلى مؤشرات واضحة، درجة جاهزية ائتمانية، مستوى مخاطر، وتقرير عربي منظم يساعد المحلل في اتخاذ مراجعة أسرع وأوضح.
 
-> **Important:** Jusoor does not approve or reject financing requests.  
-> The platform supports the credit analyst, while the final financing decision remains with the financial institution.
+### المشكلة التي يحلها جُسور
 
----
+- طول مدة مراجعة طلبات التمويل
+- كثرة البيانات المالية المطلوب تحليلها يدويًا
+- صعوبة مقارنة القوائم المالية مع حركة الحساب البنكي
+- الحاجة إلى تقرير ائتماني واضح وقابل للمراجعة
+- تقليل الوقت المطلوب للوصول إلى تصور أولي عن ملاءة المنشأة
 
-## Problem
+### مميزات جُسور
 
-تواجه المنشآت الصغيرة والمتوسطة تحديًا في الحصول على التمويل بسبب طول إجراءات دراسة الطلبات وصعوبة مراجعة البيانات المالية يدويًا.
-
-عادةً يحتاج محلل الائتمان إلى مراجعة:
-
-- القوائم المالية
-- حركة الحساب البنكي
-- التدفقات النقدية
-- الالتزامات الشهرية
-- الضمانات
-- مبلغ التمويل المطلوب
-- قدرة المنشأة على السداد
-
-هذه العملية قد تستغرق وقتًا طويلًا وتؤثر على سرعة اتخاذ القرار.
-
----
-
-## Solution
-
-يوفر **جسور** تجربة رقمية تساعد محلل الائتمان على تحويل البيانات المالية إلى مؤشرات واضحة وتقرير مبدئي قابل للمراجعة.
-
-The platform supports the analyst by:
-
-- Creating a new SME financing request
-- Uploading a synthetic financial dataset
-- Extracting financial and bank movement indicators
-- Calculating a credit readiness score
-- Displaying risk level and preliminary recommendation
-- Generating a structured Arabic creditworthiness report using Generative AI
+- إنشاء طلب تمويل جديد للمنشأة
+- إدخال بيانات المنشأة والقطاع ومبلغ التمويل ومدة التمويل
+- رفع ملف Excel يحاكي القوائم المالية وحركة الحساب البنكي
+- تحليل البيانات المالية واستخراج مؤشرات أولية
+- حساب درجة الجاهزية الائتمانية
+- عرض مستوى المخاطر والتوصية المبدئية
+- توليد تقرير ملاءة ائتمانية عربي قابل للمراجعة
+- عرض تفاصيل القوائم المالية وحركة الحساب البنكي
+- واجهة عربية مخصصة لمحلل الائتمان
+- دعم الوضع الفاتح والداكن
 
 ---
 
-## Key Features
-
-- Arabic RTL user interface
-- Professional credit analyst dashboard
-- New credit request form
-- Excel upload for financial statements and bank account movement
-- Analysis progress steps
-- Credit readiness score
-- Risk level and preliminary recommendation
-- Revenue and cash flow charts
-- Supporting evidence details
-- Arabic creditworthiness report
-- Light and dark mode
-- Generative AI report generation
-- Fallback Arabic report template if AI key is not available
-
----
-
-## Technologies Used
-
-- Synthetic SME Dataset
-- Open Banking Mock Data
-- Python backend analysis logic
-- Pandas for data cleaning and metrics
-- FastAPI for backend APIs
-- Frontend–backend connection
-- Generative AI / LLM API for Arabic report generation
-
----
-
-## Demo Flow
+## مسار الديمو
 
 ```text
 لوحة التحكم
 → طلب جديد
 → إدخال بيانات المنشأة
 → رفع ملف Excel
-→ عرض تفاصيل القوائم المالية وحركة الحساب البنكي
 → تحليل الملف المرفوع
 → عرض مؤشرات الملاءة الائتمانية
 → توليد تقرير الملاءة الائتمانية
+```
+
+يمر الديمو برحلة كاملة تبدأ من إنشاء طلب التمويل، ثم رفع البيانات المالية، ثم عرض التحليل، وتنتهي بتقرير ملاءة ائتمانية عربي يمكن لمحلل الائتمان مراجعته.
+
+---
+
+## آلية العمل
+
+```text
+بيانات المنشأة
+→ القوائم المالية
+→ حركة الحساب البنكي
+→ معالجة البيانات
+→ استخراج المؤشرات
+→ حساب الجاهزية الائتمانية
+→ تحديد مستوى المخاطر
+→ توليد التقرير العربي
+```
+
+يعتمد جُسور على بيانات محاكاة للمنشآت الصغيرة والمتوسطة، حيث يتم قراءة بيانات الطلب والملف المالي، ثم تجهيز المؤشرات الأساسية مثل الإيرادات، المصروفات، التدفقات النقدية، والالتزامات.
+
+بعد ذلك يقوم النظام بحساب درجة الجاهزية الائتمانية ومستوى المخاطر، ثم يحول النتائج إلى تقرير عربي منظم يساعد محلل الائتمان على فهم حالة المنشأة بشكل أسرع.
+
+النتائج في جُسور تعتبر توصيات مبدئية قابلة للمراجعة، وليست قرار قبول أو رفض نهائي.---
+
+## التقنيات المستخدمة
+
+| الطبقة | التقنية | دورها في المشروع |
+|---|---|---|
+| البيانات | Synthetic SME Dataset | بيانات محاكاة للمنشآت الصغيرة والمتوسطة تُستخدم لتجربة سيناريوهات طلبات التمويل دون استخدام بيانات مالية حقيقية. |
+| معالجة البيانات | Python + Pandas | قراءة ملف Excel، تجهيز البيانات المالية، واستخراج المؤشرات الأولية مثل الإيرادات، المصروفات، التدفقات النقدية، والالتزامات. |
+| واجهة API | FastAPI | توفير نقاط اتصال بين الواجهة ومنطق التحليل، مثل تحليل الطلب وتوليد التقرير. |
+| منطق التحليل | Backend Analysis Logic | تطبيق قواعد تحليل أولية لحساب درجة الجاهزية الائتمانية، مستوى المخاطر، والتوصية المبدئية. |
+| الواجهة | Arabic RTL Frontend Interface | واجهة عربية مخصصة لمحلل الائتمان لإنشاء الطلب، رفع الملف، متابعة التحليل، واستعراض التقرير. |
+| التقرير | Generative AI Report Layer | تحويل المؤشرات المالية ونتائج التحليل إلى تقرير ملاءة ائتمانية عربي منظم، مع وجود قالب احتياطي للديمو. |
+| العرض التحليلي | Financial Indicators & Charts | عرض المؤشرات والرسوم البيانية التي تساعد محلل الائتمان على فهم وضع المنشأة بسرعة. |
+---
+
+## ما يعمل حاليًا
+
+النموذج الحالي من جُسور يعمل كتجربة كاملة لرحلة التحليل الائتماني من إنشاء الطلب حتى توليد التقرير النهائي.
+
+يشمل النموذج الحالي:
+
+- إنشاء طلب تمويل جديد للمنشأة
+- إدخال بيانات المنشأة والقطاع ومبلغ التمويل ومدة التمويل
+- رفع ملف Excel يحتوي على بيانات مالية محاكاة
+- تحليل البيانات واستخراج مؤشرات مالية أولية
+- حساب درجة الجاهزية الائتمانية
+- عرض مستوى المخاطر والتوصية المبدئية
+- عرض مؤشرات ورسوم مالية في صفحة التحليل
+- توليد تقرير ملاءة ائتمانية عربي قابل للمراجعة
+- عرض تفاصيل القوائم المالية وحركة الحساب البنكي
+- دعم الوضع الفاتح والداكن
+
+---
+## مخرجات النظام
+
+ينتج جُسور مخرجات تساعد محلل الائتمان في المراجعة الأولية لطلب التمويل:
+
+- درجة الجاهزية الائتمانية
+- مستوى المخاطر
+- التوصية المبدئية
+- مؤشرات الإيرادات والمصروفات
+- صافي التدفق النقدي
+- الالتزامات الشهرية
+- تفاصيل القوائم المالية وحركة الحساب البنكي
+- تقرير ملاءة ائتمانية عربي قابل للمراجعة
+
+يستخدم النظام توصيات مبدئية مثل:
+
+```text
+مؤهل
+مؤهل بشروط
+يحتاج مراجعة إضافية
+```
+
+ويتجنب عبارات القرار النهائي مثل:
+
+```text
+Approved
+Rejected
+قبول نهائي
+رفض نهائي
+```
+
+---
+
+## حدود النموذج الحالي
+
+يعتمد جُسور في هذه النسخة على بيانات محاكاة بدلًا من بيانات مالية حقيقية، لأن بيانات المنشآت والقوائم المالية وحركة الحسابات البنكية تعتبر بيانات حساسة.
+
+النموذج الحالي يركز على إثبات الفكرة وتجربة رحلة التحليل الائتماني، وليس نظامًا مصرفيًا إنتاجيًا جاهزًا للاستخدام الفعلي.
+
+---
+
+## هيكل المشروع
+
+```text
+backend/
+  app/
+  data/
+  requirements.txt
+
+frontend/
+  app/
+  components/
+  data/
+  lib/
+  package.json
+
+README.md
+.gitignore
+```
+
+---
+
+## التشغيل محليًا
+
+### تشغيل الباكند
+
+```bash
+cd backend
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --reload --port 8000
+```
+
+Backend URL:
+
+```text
+http://localhost:8000
+```
+
+### تشغيل الواجهة
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend URL:
+
+```text
+http://localhost:3000
+```
+
+---
+
+## متغيرات البيئة
+
+لإضافة مفتاح الذكاء الاصطناعي، أنشئ ملف `.env` داخل مجلد `backend`:
+
+```env
+GEMINI_API_KEY=your_api_key_here
+```
+
+في حال عدم توفر المفتاح، يعمل النظام باستخدام قالب تقرير عربي احتياطي مناسب للديمو.
+
+---
+
+## الخطط المستقبلية
+
+- استخدام بيانات مالية حقيقية بعد موافقة العميل
+- تحسين قراءة ملفات القوائم المالية وحركة الحساب البنكي
+- تطوير نماذج احتساب المخاطر
+- مواءمة التحليل مع سياسات الائتمان لدى الجهات التمويلية
+- إضافة سجل مراجعة للمحللين
+- تحسين دقة التقارير المولدة بالذكاء الاصطناعي
+- إضافة لوحة متابعة أوسع للطلبات السابقة
+
+---
+
+## الفريق
+
+- أ.د. أحمد الخضر
+- نواف المطرفي
+- عبد المنعم إبراهيم
+- سلمان البحري
+
+هاكاثون أمد · أكاديمية طويق × مصرف الإنماء · مسار الذكاء الاصطناعي التوليدي
+
+
+---
+
