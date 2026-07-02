@@ -72,6 +72,18 @@ The platform supports the analyst by:
 
 ---
 
+## Technologies Used
+
+- Synthetic SME Dataset
+- Open Banking Mock Data
+- Python backend analysis logic
+- Pandas for data cleaning and metrics
+- FastAPI for backend APIs
+- Frontend–backend connection
+- Generative AI / LLM API for Arabic report generation
+
+---
+
 ## Demo Flow
 
 ```text
