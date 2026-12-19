@@ -9,6 +9,14 @@ An Arabic, right-to-left interface showing how a credit analyst could review a s
 
 **This repository is a front-end prototype. The analysis is simulated.** The score, charts and report text are sample values generated in the browser; the uploaded spreadsheet is not read and no AI model is called. `backend/` contains placeholder modules only.
 
+## فكرة المشروع
+
+من README الفريق الأصلي، وهي تصف المنتج المقصود:
+
+> تستغرق دراسة طلبات تمويل المنشآت الصغيرة والمتوسطة وقتًا طويلًا بسبب كثرة البيانات التي يحتاج محلل الائتمان إلى مراجعتها يدويًا، مثل القوائم المالية، حركة الحساب البنكي، التدفقات النقدية، الالتزامات، ومبلغ التمويل المطلوب.
+
+The intended flow is dashboard → new request → upload the financial workbook → indicators → Arabic report. Recommendations are deliberately preliminary (مؤهل، مؤهل بشروط، يحتاج مراجعة إضافية) and never a final approval or rejection.
+
 ## Screenshots
 
 | Dashboard | New request |
@@ -54,6 +62,8 @@ To make this a working system, the backend would need to parse the workbook with
 
 ## Team
 
-- نواف المطرفي (Nawaf Almatrafi)
+- نواف المطرفي
 - عبدالمنعم إبراهيم
 - سلمان البحري
+
+[The team's original Arabic README](https://github.com/llNawaf/Jusoor/blob/5d7991c/README.md) describes the planned system; where it differs from the table above, the table reflects the code in this repository.
