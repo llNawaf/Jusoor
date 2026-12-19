@@ -1,242 +1,59 @@
-# جسور | Jusoor
+# Jusoor (جسور): SME credit analysis prototype
 
-<div align="center">
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-18-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
 
-## منصة ذكاء اصطناعي توليدي لدعم تحليل الملاءة الائتمانية للمنشآت الصغيرة والمتوسطة
+An Arabic, right-to-left interface showing how a credit analyst could review a small business's financing request: enter the request, look at indicators and cash-flow charts, and read a preliminary report. Built by a team of three for the Amad hackathon (Tuwaiq Academy and Alinma Bank), generative AI track.
 
-**Jusoor** is a Generative AI credit analysis assistant that helps credit analysts review SME financing requests using financial statements, bank account movement, credit indicators, and an Arabic AI-generated report.
-<p align="left">
-  <img src="https://img.shields.io/badge/Status-MVP%20Prototype-062B49?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Track-Generative%20AI-C86B4A?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Language-Arabic%20RTL-958CCB?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Domain-Credit%20Analysis-1F2937?style=for-the-badge" />
-</p>
+**This repository is a front-end prototype. The analysis is simulated.** The score, charts and report text are sample values generated in the browser; the uploaded spreadsheet is not read and no AI model is called. `backend/` contains placeholder modules only.
 
-<p align="left">
-  <img src="https://img.shields.io/badge/Python-Backend-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/FastAPI-API-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
-  <img src="https://img.shields.io/badge/Pandas-Data%20Processing-150458?style=for-the-badge&logo=pandas&logoColor=white" />
-  <img src="https://img.shields.io/badge/Excel-Dataset-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white" />
-</p>
+## Screenshots
 
-<p align="left">
-  <img src="https://img.shields.io/badge/Next.js-Frontend-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" />
-  <img src="https://img.shields.io/badge/React-UI-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
-  <img src="https://img.shields.io/badge/Tailwind-CSS-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white" />
-</p>
+| Dashboard | New request |
+|---|---|
+| ![Dashboard with recent financing requests](docs/images/dashboard.png) | ![New financing request form](docs/images/new-request.png) |
+| **Indicators** | **Report** |
+| ![Readiness score, risk level and charts](docs/images/analysis.png) | ![Arabic preliminary credit report](docs/images/report.png) |
 
-</div>
+The names and figures shown are fictional.
 
----
+## What is implemented
 
-## فكرة المشروع
+| Part | State |
+|---|---|
+| Dashboard, request form, indicators and report screens | Working UI |
+| Arabic RTL layout, light and dark themes | Working |
+| Passing the request between screens (`localStorage`) | Working |
+| Reading the uploaded file, scoring, report generation | Simulated |
+| FastAPI service and Gemini integration | Not implemented (stubs) |
 
-تستغرق دراسة طلبات تمويل المنشآت الصغيرة والمتوسطة وقتًا طويلًا بسبب كثرة البيانات التي يحتاج محلل الائتمان إلى مراجعتها يدويًا، مثل القوائم المالية، حركة الحساب البنكي، التدفقات النقدية، الالتزامات، ومبلغ التمويل المطلوب.
+The report screen states that it supports the analyst and is not a credit decision.
 
-**جُسور** يقدّم نموذجًا أوليًا يحاكي رحلة محلل الائتمان من إنشاء طلب التمويل حتى إصدار تقرير ملاءة ائتمانية مبدئي.  
-بدل أن تكون البيانات المالية متفرقة وصعبة القراءة، يقوم جُسور بتحويلها إلى مؤشرات واضحة، درجة جاهزية ائتمانية، مستوى مخاطر، وتقرير عربي منظم يساعد المحلل في اتخاذ مراجعة أسرع وأوضح.
+## Synthetic dataset
 
-### المشكلة التي يحلها جُسور
+[`backend/data/`](backend/data) holds a synthetic workbook prepared for the project: 30 enterprises, 90 financial-statement rows, 720 monthly cash-flow rows and 5,280 bank transactions. It contains no real company data. The current code does not load it.
 
-- طول مدة مراجعة طلبات التمويل
-- كثرة البيانات المالية المطلوب تحليلها يدويًا
-- صعوبة مقارنة القوائم المالية مع حركة الحساب البنكي
-- الحاجة إلى تقرير ائتماني واضح وقابل للمراجعة
-- تقليل الوقت المطلوب للوصول إلى تصور أولي عن ملاءة المنشأة
+## Run it
 
-### مميزات جُسور
-
-- إنشاء طلب تمويل جديد للمنشأة
-- إدخال بيانات المنشأة والقطاع ومبلغ التمويل ومدة التمويل
-- رفع ملف Excel يحاكي القوائم المالية وحركة الحساب البنكي
-- تحليل البيانات المالية واستخراج مؤشرات أولية
-- حساب درجة الجاهزية الائتمانية
-- عرض مستوى المخاطر والتوصية المبدئية
-- توليد تقرير ملاءة ائتمانية عربي قابل للمراجعة
-- عرض تفاصيل القوائم المالية وحركة الحساب البنكي
-- واجهة عربية مخصصة لمحلل الائتمان
-- دعم الوضع الفاتح والداكن
-
----
-
-## مسار الديمو
-
-```text
-لوحة التحكم
-→ طلب جديد
-→ إدخال بيانات المنشأة
-→ رفع ملف Excel
-→ تحليل الملف المرفوع
-→ عرض مؤشرات الملاءة الائتمانية
-→ توليد تقرير الملاءة الائتمانية
-```
-
-يوضح الديمو رحلة جُسور من بداية طلب التمويل حتى الوصول إلى تقرير ائتماني مبدئي، حيث يتم إدخال بيانات المنشأة، رفع الملف المالي، تحليل المؤشرات، ثم توليد تقرير عربي يساعد محلل الائتمان في المراجعة.
----
-
-## آلية العمل
-
-```text
-بيانات المنشأة
-→ القوائم المالية
-→ حركة الحساب البنكي
-→ معالجة البيانات
-→ استخراج المؤشرات
-→ حساب الجاهزية الائتمانية
-→ تحديد مستوى المخاطر
-→ توليد التقرير العربي
-```
-
-يعتمد جُسور على بيانات محاكاة للمنشآت الصغيرة والمتوسطة، حيث يتم قراءة بيانات الطلب والملف المالي، ثم تجهيز المؤشرات الأساسية مثل الإيرادات، المصروفات، التدفقات النقدية، والالتزامات.
-
-بعد ذلك يقوم النظام بحساب درجة الجاهزية الائتمانية ومستوى المخاطر، ثم يحول النتائج إلى تقرير عربي منظم يساعد محلل الائتمان على فهم حالة المنشأة بشكل أسرع.
-
-النتائج في جُسور تعتبر توصيات مبدئية قابلة للمراجعة، وليست قرار قبول أو رفض نهائي.---
-
-## التقنيات المستخدمة
-
-| الطبقة | التقنية | دورها في المشروع |
-|---|---|---|
-| البيانات | Synthetic SME Dataset | بيانات محاكاة للمنشآت الصغيرة والمتوسطة تُستخدم لتجربة سيناريوهات طلبات التمويل دون استخدام بيانات مالية حقيقية. |
-| معالجة البيانات | Python + Pandas | قراءة ملف Excel، تجهيز البيانات المالية، واستخراج المؤشرات الأولية مثل الإيرادات، المصروفات، التدفقات النقدية، والالتزامات. |
-| واجهة API | FastAPI | توفير نقاط اتصال بين الواجهة ومنطق التحليل، مثل تحليل الطلب وتوليد التقرير. |
-| منطق التحليل | Backend Analysis Logic | تطبيق قواعد تحليل أولية لحساب درجة الجاهزية الائتمانية، مستوى المخاطر، والتوصية المبدئية. |
-| الواجهة | Arabic RTL Frontend Interface | واجهة عربية مخصصة لمحلل الائتمان لإنشاء الطلب، رفع الملف، متابعة التحليل، واستعراض التقرير. |
-| التقرير | Generative AI Report Layer | تحويل المؤشرات المالية ونتائج التحليل إلى تقرير ملاءة ائتمانية عربي منظم، مع وجود قالب احتياطي للديمو. |
-| العرض التحليلي | Financial Indicators & Charts | عرض المؤشرات والرسوم البيانية التي تساعد محلل الائتمان على فهم وضع المنشأة بسرعة. |
----
-
-## ما يعمل حاليًا
-
-النموذج الحالي من جُسور يعمل كتجربة كاملة لرحلة التحليل الائتماني من إنشاء الطلب حتى توليد التقرير النهائي.
-
-يشمل النموذج الحالي:
-
-- إنشاء طلب تمويل جديد للمنشأة
-- إدخال بيانات المنشأة والقطاع ومبلغ التمويل ومدة التمويل
-- رفع ملف Excel يحتوي على بيانات مالية محاكاة
-- تحليل البيانات واستخراج مؤشرات مالية أولية
-- حساب درجة الجاهزية الائتمانية
-- عرض مستوى المخاطر والتوصية المبدئية
-- عرض مؤشرات ورسوم مالية في صفحة التحليل
-- توليد تقرير ملاءة ائتمانية عربي قابل للمراجعة
-- عرض تفاصيل القوائم المالية وحركة الحساب البنكي
-- دعم الوضع الفاتح والداكن
-
----
-## مخرجات النظام
-
-ينتج جُسور مخرجات تساعد محلل الائتمان في المراجعة الأولية لطلب التمويل:
-
-- درجة الجاهزية الائتمانية
-- مستوى المخاطر
-- التوصية المبدئية
-- مؤشرات الإيرادات والمصروفات
-- صافي التدفق النقدي
-- الالتزامات الشهرية
-- تفاصيل القوائم المالية وحركة الحساب البنكي
-- تقرير ملاءة ائتمانية عربي قابل للمراجعة
-
-يستخدم النظام توصيات مبدئية مثل:
-
-```text
-مؤهل
-مؤهل بشروط
-يحتاج مراجعة إضافية
-```
-
-ويتجنب عبارات القرار النهائي مثل:
-
-```text
-Approved
-Rejected
-قبول نهائي
-رفض نهائي
-```
-
----
-
-## حدود النموذج الحالي
-
-يعتمد جُسور في هذه النسخة على بيانات محاكاة بدلًا من بيانات مالية حقيقية، لأن بيانات المنشآت والقوائم المالية وحركة الحسابات البنكية تعتبر بيانات حساسة.
-
-النموذج الحالي يركز على إثبات الفكرة وتجربة رحلة التحليل الائتماني، وليس نظامًا مصرفيًا إنتاجيًا جاهزًا للاستخدام الفعلي.
-
----
-
-## هيكل المشروع
-
-```text
-backend/
-  app/
-  data/
-  requirements.txt
-
-frontend/
-  app/
-  components/
-  data/
-  lib/
-  package.json
-
-README.md
-.gitignore
-```
-
----
-
-## التشغيل محليًا
-
-### تشغيل الباكند
-
-```bash
-cd backend
-python -m pip install -r requirements.txt
-python -m uvicorn app.main:app --reload --port 8000
-```
-
-Backend URL:
-
-```text
-http://localhost:8000
-```
-
-### تشغيل الواجهة
+Requires Node.js 20.9 or later.
 
 ```bash
 cd frontend
 npm install
-npm run dev
+npm run build
+npm start            # http://localhost:3000
 ```
 
-Frontend URL:
+On the new request screen, choose **تحليل العينة التجريبية** (analyze the demo sample).
 
-```text
-http://localhost:3000
-```
+## Next steps
 
----
+To make this a working system, the backend would need to parse the workbook with Pandas, compute explainable indicators, expose them through FastAPI, and only then use a language model to draft the report from those computed figures. Uploaded financial files would also need authentication, access control and retention rules.
 
-## الخطط المستقبلية
+## Team
 
-- استخدام بيانات مالية حقيقية بعد موافقة العميل
-- تحسين قراءة ملفات القوائم المالية وحركة الحساب البنكي
-- تطوير نماذج احتساب المخاطر
-- مواءمة التحليل مع سياسات الائتمان لدى الجهات التمويلية
-- إضافة سجل مراجعة للمحللين
-- تحسين دقة التقارير المولدة بالذكاء الاصطناعي
-- إضافة لوحة متابعة أوسع للطلبات السابقة
-
----
-
-## الفريق
-
-- نواف المطرفي
+- نواف المطرفي (Nawaf Almatrafi)
 - عبدالمنعم إبراهيم
 - سلمان البحري
-
-هاكاثون أمد · أكاديمية طويق × مصرف الإنماء · مسار الذكاء الاصطناعي التوليدي
-
-
----
-
